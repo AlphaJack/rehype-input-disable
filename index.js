@@ -17,10 +17,7 @@ function setInputStatus(options = {}) {
   return function transformer(tree) {
     visit(tree, "element", (node) => {
       // Check if the node is an input element and matches the given inputType (or any type if not specified)
-      if (
-        node.tagName === "input" &&
-        (inputType === "" || node.properties.type === inputType)
-      ) {
+      if (node.tagName === "input" && (inputType === "" || node.properties.type === inputType)) {
         if (disabled) {
           node.properties.disabled = true;
         } else {
