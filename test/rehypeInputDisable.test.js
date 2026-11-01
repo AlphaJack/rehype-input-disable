@@ -1,8 +1,8 @@
-// test/rehypeThumbhash.test.js
+// test/rehypeInputDisable.test.js
 
 import { describe, it, expect } from "vitest";
 import { rehype } from "rehype";
-import rehypeInputDisable from "./index.js";
+import rehypeInputDisable from "../index.js";
 
 describe("rehypeInputDisable Plugin", () => {
   it("should disable input element", async () => {
