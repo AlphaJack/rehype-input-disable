@@ -1,8 +1,8 @@
-// test/rehypeInputDisable.test.js
+// test/rehypeInputDisable.test.ts
 
 import { describe, it, expect } from "vite-plus/test";
 import { rehype } from "rehype";
-import rehypeInputDisable from "../index.js";
+import rehypeInputDisable from "../src/index.ts";
 
 describe("rehypeInputDisable Plugin", () => {
   it("should disable input element", async () => {

@@ -1,17 +1,22 @@
+import type { Root } from "hast";
+import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
-export default setInputStatus;
-export { setInputStatus };
+export interface Options {
+  /**
+   * The type of input to modify, or any type if not specified.
+   */
+  inputType?: string;
+  /**
+   * Whether to disable or enable the input.
+   */
+  disabled?: boolean;
+}
 
 /**
  * rehype plugin to disable or enable specific input elements.
- *
- * @param {Object} [options]
- *   @property {string} [inputType=""] - input type to target, or any type if not specified
- *   @property {boolean} [disabled=true] - whether to disable or enable the input
- * @return {Function} transformer function
  */
-function setInputStatus(options = {}) {
+export const setInputStatus: Plugin<[Options?], Root> = function (options = {}) {
   const { inputType = "", disabled = true } = options;
 
   return function transformer(tree) {
@@ -26,4 +31,6 @@ function setInputStatus(options = {}) {
       }
     });
   };
-}
+};
+
+export default setInputStatus;
