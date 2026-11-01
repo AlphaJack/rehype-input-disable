@@ -1,6 +1,6 @@
 // test/rehypeInputDisable.test.js
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { rehype } from "rehype";
 import rehypeInputDisable from "../index.js";
 
@@ -28,11 +28,8 @@ describe("rehypeInputDisable Plugin", () => {
   });
 
   it("should ignore non-input elements", async () => {
-    const expectedOutput =
-      '<html><head></head><body><img src="example.jpg"></body></html>';
-    const file = await rehype()
-      .use(rehypeInputDisable, {})
-      .process('<img src="example.jpg">');
+    const expectedOutput = '<html><head></head><body><img src="example.jpg"></body></html>';
+    const file = await rehype().use(rehypeInputDisable, {}).process('<img src="example.jpg">');
 
     const output = String(file).trim();
     expect(output).toBe(expectedOutput);

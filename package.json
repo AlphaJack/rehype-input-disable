@@ -2,48 +2,48 @@
   "name": "rehype-input-disable",
   "version": "1.0.0",
   "description": "rehype plugin to disable or enable specific input elements",
-  "license": "MIT",
   "keywords": [
-    "rehype",
-    "rehype-plugin",
-    "input",
-    "form",
     "disabled",
-    "html"
+    "form",
+    "html",
+    "input",
+    "rehype",
+    "rehype-plugin"
   ],
-  "repository": "AlphaJack/rehype-input-disable",
   "bugs": "https://github.com/AlphaJack/rehype-input-disable/issues",
+  "license": "MIT",
   "author": {
     "name": "AlphaJack",
     "email": "alphajack@tuta.io",
     "url": "https://github.com/AlphaJack"
   },
-  "type": "module",
-  "main": "index.js",
-  "types": "./index.d.ts",
+  "repository": "AlphaJack/rehype-input-disable",
   "files": [
     "index.js",
     "index.d.ts"
   ],
-  "scripts": {
-    "ci": "npm run format && npm run test",
-    "format": "prettier --write .",
-    "test": "vitest run"
-  },
+  "type": "module",
+  "main": "index.js",
+  "types": "./index.d.ts",
   "exports": {
     "import": "./index.js"
   },
-  "devDependencies": {
-    "prettier": "^3.9.10",
-    "rehype": "^13.0.2",
-    "vitest": "^5.0.5"
+  "scripts": {
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "test": "vp test"
   },
   "dependencies": {
     "@types/hast": "^3.0.5",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0"
   },
+  "devDependencies": {
+    "rehype": "^13.0.2",
+    "vite-plus": "1.4.0"
+  },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "packageManager": "pnpm@12.15.0"
 }
